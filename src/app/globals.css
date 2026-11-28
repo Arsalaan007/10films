@@ -398,9 +398,9 @@ img {
   container-type: size;
 }
 .av__iframe {
-  /* size a 16:9 player to cover any tile shape, with a little overscan to hide Vimeo's edges */
-  width: max(106cqw, 188.4cqh);
-  height: max(59.6cqw, 106cqh);
+  /* size a 16:9 player to cover any tile shape; ~16% overscan crops letterbox bars baked into some films */
+  width: max(116cqw, 206.2cqh);
+  height: max(65.3cqw, 116cqh);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
