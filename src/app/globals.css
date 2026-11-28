@@ -170,7 +170,7 @@ img {
   inset: 0;
   z-index: 45;
   background: #fff;
-  color: #fff;
+  color: var(--fg);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -187,65 +187,13 @@ img {
   pointer-events: auto;
 }
 
-.menu__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  transform: scale(1.12);
-  transition: transform 1.6s var(--ease);
-}
-.menu--open .menu__bg {
-  transform: scale(1);
-}
-.menu__shade {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.4));
-}
-/* glass box holding the studio image; sheen + bright edge give the "clear glass" look */
-.menu__glass {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.menu__nav {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(4px, 1.6vh, 14px);
-  width: min(100%, 640px);
-  padding: clamp(26px, 4.5vh, 48px) clamp(16px, 5vw, 64px);
-  border-radius: 32px;
-  background: #15181d;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-    0 30px 70px rgba(15, 20, 30, 0.28),
-    0 8px 20px rgba(15, 20, 30, 0.12);
-  opacity: 0;
-  transform: translateY(24px) scale(0.97);
-  transition: opacity 0.8s var(--ease) 0.15s, transform 0.8s var(--ease) 0.15s;
 }
-.menu--open .menu__glass {
-  opacity: 1;
-  transform: none;
-}
-/* specular sheen across the top edge, above the image */
-.menu__glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  background:
-    radial-gradient(90% 40% at 30% 0%, rgba(255, 255, 255, 0.24), transparent 70%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.07));
-  pointer-events: none;
-}
-.menu__glass .menu__link {
+.menu__link {
   z-index: 2;
 }
 .menu__link {
@@ -268,20 +216,19 @@ img {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--muted);
   transition: color 0.3s;
 }
 .menu__text {
   position: relative;
   display: block;
   font-size: clamp(36px, 10.5vw, 76px);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
   font-weight: 800;
   font-stretch: 118%;
   line-height: 1;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--fg);
   transition: color 0.3s, transform 0.5s var(--ease);
 }
 /* liquid orange fill on hover: two drifting wave layers rise through the letters */
