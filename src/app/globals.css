@@ -20,7 +20,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 70px;
+  scroll-padding-top: 96px;
 }
 body {
   background: var(--bg);
@@ -93,7 +93,7 @@ img {
   color: var(--orange);
 }
 .hdr__mark {
-  width: 40px; /* full logo incl. "TEN FILMS", was 34px */
+  width: 65px; /* full logo incl. "TEN FILMS" */
   height: auto;
   display: block;
 }
@@ -416,7 +416,7 @@ img {
 
 /* ---------- hero ---------- */
 .hero {
-  padding: clamp(100px, 13vh, 140px) var(--pad) 0;
+  padding: clamp(120px, 15vh, 160px) var(--pad) 0;
 }
 .hero__inner {
   display: grid;
@@ -916,7 +916,7 @@ img {
   line-height: 0.9;
   letter-spacing: -0.045em;
   text-transform: uppercase;
-  margin-bottom: clamp(40px, 6vw, 90px);
+  margin-bottom: clamp(28px, 4vw, 56px);
 }
 .contact__cols {
   display: grid;
@@ -954,7 +954,7 @@ img {
 
 .contact__mapEmbed {
   position: relative;
-  margin-top: clamp(40px, 6vw, 80px);
+  margin-bottom: clamp(40px, 6vw, 72px);
   aspect-ratio: 21 / 8;
   background: var(--bg-2);
   overflow: hidden;
@@ -1040,7 +1040,7 @@ a:hover .arrow {
 }
 @media (max-width: 760px) {
   .hdr__word { display: none; }
-  .hero { padding-top: 88px; }
+  .hero { padding-top: 112px; }
   .hero__inner {
     grid-template-columns: 1fr;
     gap: 24px;

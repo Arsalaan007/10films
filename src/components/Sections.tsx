@@ -82,6 +82,22 @@ export function Contact() {
           Let&rsquo;s make <em>the next one.</em>
         </h2>
       </div>
+      <div className="contact__mapEmbed" data-reveal>
+        {PREVIEW ? (
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="mapPlaceholder">
+            <span>Google Map of the studio loads here on the live site</span>
+            <span className="contact__map">Open in Maps <Arrow /></span>
+          </a>
+        ) : (
+          <iframe
+            src={site.mapEmbed}
+            title="Ten Films studio on Google Maps"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        )}
+      </div>
       <div className="contact__cols" data-reveal>
         <div>
           <h3>Studio</h3>
@@ -107,22 +123,6 @@ export function Contact() {
             </a>
           ))}
         </div>
-      </div>
-      <div className="contact__mapEmbed" data-reveal>
-        {PREVIEW ? (
-          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="mapPlaceholder">
-            <span>Google Map of the studio loads here on the live site</span>
-            <span className="contact__map">Open in Maps <Arrow /></span>
-          </a>
-        ) : (
-          <iframe
-            src={site.mapEmbed}
-            title="Ten Films studio on Google Maps"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        )}
       </div>
     </section>
   );
