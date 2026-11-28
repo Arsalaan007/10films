@@ -10,7 +10,8 @@ import Arrow from "./Arrow";
 
 export type FilmWithMedia = Film & { local: LocalMedia };
 
-const catLabel = (c: Category) => categories.find((x) => x.id === c)?.label ?? "";
+const catLabel = (cs: Category[]) =>
+  cs.map((c) => categories.find((x) => x.id === c)?.label ?? "").join(" / ");
 
 // Desktop "bento" rows, as on maasboel.com: every tile stays 16:9.
 //   pair  — two equal tiles
@@ -75,14 +76,14 @@ function Card({
         {tile && (
           <span className="card__overlay" aria-hidden>
             <span className="card__overlayTitle">{film.title}</span>
-            <span className="card__overlayCat">{catLabel(film.category)}</span>
+            <span className="card__overlayCat">{catLabel(film.categories)}</span>
           </span>
         )}
       </div>
       <div className={tile ? "card__meta sr-only" : "card__meta"}>
         <span className="card__num">{String(index + 1).padStart(2, "0")}</span>
         <span className="card__title">{film.title}</span>
-        <span className="card__cat">{catLabel(film.category)}</span>
+        <span className="card__cat">{catLabel(film.categories)}</span>
       </div>
     </button>
   );
@@ -95,7 +96,7 @@ export default function Work({ films }: { films: FilmWithMedia[] }) {
   const desktop = useDesktop();
 
   const list = useMemo(
-    () => (filter === "all" ? films : films.filter((f) => f.category === filter)),
+    () => (filter === "all" ? films : films.filter((f) => f.categories.includes(filter))),
     [filter, films]
   );
   const playable = useMemo(
@@ -191,7 +192,7 @@ export default function Work({ films }: { films: FilmWithMedia[] }) {
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={current.title} onClick={close}>
           <div className="lightbox__top" onClick={(e) => e.stopPropagation()}>
             <div>
-              <span className="lightbox__cat">{catLabel(current.category)}</span>
+              <span className="lightbox__cat">{catLabel(current.categories)}</span>
               <h3 className="lightbox__title">{current.title}</h3>
             </div>
             <div className="lightbox__actions">
