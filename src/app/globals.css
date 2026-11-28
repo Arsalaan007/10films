@@ -394,12 +394,16 @@ img {
 .av--ready .av__media {
   opacity: 1;
 }
+.av {
+  container-type: size;
+}
 .av__iframe {
-  /* oversize to crop Vimeo's letterboxing */
-  width: 118%;
-  height: 118%;
-  left: -9%;
-  top: -9%;
+  /* size a 16:9 player to cover any tile shape, with a little overscan to hide Vimeo's edges */
+  width: max(106cqw, 188.4cqh);
+  height: max(59.6cqw, 106cqh);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 .av__placeholder {
   display: grid;
@@ -579,6 +583,19 @@ img {
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(28px, 3vw, 48px) clamp(12px, 1.4vw, 22px);
   padding: 0 var(--pad);
+}
+/* desktop masonry */
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 26px);
+  padding: 0 var(--pad);
+  align-items: start;
+}
+.masonry__col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 3vw, 48px);
 }
 .card {
   text-align: left;

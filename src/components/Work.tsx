@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { categories, type Category, type Film } from "@/data/films";
 import { PREVIEW } from "@/data/site";
 import type { LocalMedia } from "@/lib/media";
@@ -12,7 +12,42 @@ export type FilmWithMedia = Film & { local: LocalMedia };
 
 const catLabel = (c: Category) => categories.find((x) => x.id === c)?.label ?? "";
 
-function Card({ film, index, onOpen }: { film: FilmWithMedia; index: number; onOpen: () => void }) {
+// Desktop masonry: tiles cycle through these shapes (width / height) so columns stagger.
+const SHAPES = [16 / 9, 4 / 5, 1, 16 / 9, 3 / 4, 16 / 10, 5 / 4, 4 / 5, 16 / 9];
+const COLS = 3;
+const MQ = "(min-width: 1025px)";
+const subscribe = (cb: () => void) => {
+  const m = window.matchMedia(MQ);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+const useDesktop = () =>
+  useSyncExternalStore(subscribe, () => window.matchMedia(MQ).matches, () => false);
+
+/** Place each film in the currently shortest column, so the reading order stays left-to-right. */
+function toColumns<T>(items: T[]) {
+  const cols: { item: T; index: number; shape: number }[][] = Array.from({ length: COLS }, () => []);
+  const heights = new Array(COLS).fill(0);
+  items.forEach((item, index) => {
+    const shape = SHAPES[index % SHAPES.length];
+    const c = heights.indexOf(Math.min(...heights));
+    cols[c].push({ item, index, shape });
+    heights[c] += 1 / shape + 0.22; // tile height + caption, in column-width units
+  });
+  return cols;
+}
+
+function Card({
+  film,
+  index,
+  onOpen,
+  shape,
+}: {
+  film: FilmWithMedia;
+  index: number;
+  onOpen: () => void;
+  shape?: number;
+}) {
   const playable = !!(film.vimeo || film.local.v480 || film.local.v720);
   return (
     <button
@@ -23,7 +58,7 @@ function Card({ film, index, onOpen }: { film: FilmWithMedia; index: number; onO
       data-reveal
       style={{ transitionDelay: `${(index % 3) * 70}ms` }}
     >
-      <div className="card__media">
+      <div className="card__media" style={shape ? { aspectRatio: String(shape) } : undefined}>
         <AutoVideo vimeo={film.vimeo} local={film.local} />
         <span className="card__play" aria-hidden>
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
@@ -42,6 +77,7 @@ export default function Work({ films }: { films: FilmWithMedia[] }) {
   const { quality } = useQuality();
   const [filter, setFilter] = useState<Category | "all">("all");
   const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const desktop = useDesktop();
 
   const list = useMemo(
     () => (filter === "all" ? films : films.filter((f) => f.category === filter)),
@@ -100,16 +136,34 @@ export default function Work({ films }: { films: FilmWithMedia[] }) {
         </div>
       </div>
 
-      <div className="grid" key={filter}>
-        {list.map((f, i) => (
-          <Card
-            key={`${f.title}-${i}`}
-            film={f}
-            index={i}
-            onOpen={() => setOpenIdx(playable.indexOf(f))}
-          />
-        ))}
-      </div>
+      {desktop ? (
+        <div className="masonry" key={`m-${filter}`}>
+          {toColumns(list).map((col, c) => (
+            <div className="masonry__col" key={c}>
+              {col.map(({ item: f, index: i, shape }) => (
+                <Card
+                  key={`${f.title}-${i}`}
+                  film={f}
+                  index={i}
+                  shape={shape}
+                  onOpen={() => setOpenIdx(playable.indexOf(f))}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid" key={filter}>
+          {list.map((f, i) => (
+            <Card
+              key={`${f.title}-${i}`}
+              film={f}
+              index={i}
+              onOpen={() => setOpenIdx(playable.indexOf(f))}
+            />
+          ))}
+        </div>
+      )}
 
       {current && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={current.title} onClick={close}>
