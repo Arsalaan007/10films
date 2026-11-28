@@ -169,7 +169,7 @@ img {
   position: fixed;
   inset: 0;
   z-index: 45;
-  background: #0a0a0a;
+  background: #fff;
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -193,7 +193,8 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.1);
+  z-index: 0;
+  transform: scale(1.12);
   transition: transform 1.6s var(--ease);
 }
 .menu--open .menu__bg {
@@ -202,11 +203,14 @@ img {
 .menu__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.55));
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.4));
 }
-/* iOS-style "clear" glass: light blur, bright specular edge, the photo stays visible through it */
+/* glass box holding the studio image; sheen + bright edge give the "clear glass" look */
 .menu__glass {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -214,15 +218,13 @@ img {
   width: min(100%, 640px);
   padding: clamp(26px, 4.5vh, 48px) clamp(16px, 5vw, 64px);
   border-radius: 32px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.09));
-  -webkit-backdrop-filter: blur(5px) saturate(170%) brightness(1.06);
-  backdrop-filter: blur(5px) saturate(170%) brightness(1.06);
+  background: #15181d;
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
     inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 0 40px rgba(255, 255, 255, 0.06),
-    0 30px 80px rgba(0, 0, 0, 0.35);
+    0 30px 70px rgba(15, 20, 30, 0.28),
+    0 8px 20px rgba(15, 20, 30, 0.12);
   opacity: 0;
   transform: translateY(24px) scale(0.97);
   transition: opacity 0.8s var(--ease) 0.15s, transform 0.8s var(--ease) 0.15s;
@@ -231,14 +233,20 @@ img {
   opacity: 1;
   transform: none;
 }
-/* specular sheen across the top edge */
+/* specular sheen across the top edge, above the image */
 .menu__glass::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   border-radius: inherit;
-  background: radial-gradient(90% 40% at 30% 0%, rgba(255, 255, 255, 0.22), transparent 70%);
+  background:
+    radial-gradient(90% 40% at 30% 0%, rgba(255, 255, 255, 0.24), transparent 70%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.07));
   pointer-events: none;
+}
+.menu__glass .menu__link {
+  z-index: 2;
 }
 .menu__link {
   position: relative;
@@ -347,7 +355,7 @@ img {
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--muted);
 }
 .hdr--open,
 .hdr--open.hdr--solid {
@@ -357,7 +365,7 @@ img {
   -webkit-backdrop-filter: none;
 }
 .hdr--open .hdr__burger span {
-  background: #fff;
+  background: var(--fg);
 }
 .hdr--open .hdr__word {
   color: #fff;

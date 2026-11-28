@@ -78,10 +78,11 @@ export default function Header() {
       </header>
 
       <div className={`menu ${open ? "menu--open" : ""}`} aria-hidden={!open}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="menu__bg" src={site.menuImage} alt="" aria-hidden />
-        <div className="menu__shade" />
         <nav aria-label="Menu" className="menu__glass">
+          {/* studio image lives only inside the glass box */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="menu__bg" src={site.menuImage} alt="" aria-hidden />
+          <div className="menu__shade" />
           {links.map((l, i) => (
             <a
               key={l.id}
