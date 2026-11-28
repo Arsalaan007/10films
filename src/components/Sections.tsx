@@ -146,7 +146,7 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="footer">
-      <Logo mark className="footer__mark" />
+      <Logo className="footer__mark" />
       <div className="footer__row">
         <span>© {new Date().getFullYear()} Ten Films. All rights reserved.</span>
         <a href="http://www.akwebdevelopers.com" target="_blank" rel="noopener noreferrer">
