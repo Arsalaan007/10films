@@ -65,10 +65,10 @@ export const partners = [
   { name: "Jockey", logo: `${WP}/2022/06/Jockey-Logo-1024x576.png` },
   { name: "Sony LIV", logo: `${WP}/2022/07/104899-SonyLIVNewLogo-300x163.jpg` },
   { name: "Coca-Cola", logo: `${WP}/2022/07/Coca-Cola_logo.svg.jpg` },
-  { name: "Partner", logo: `${WP}/2022/06/MAN2020122202-1024x452.png` },
-  { name: "Partner", logo: `${WP}/2022/06/c6fFaJ2NrD7u2g8TP2u2iY-1024x576.jpg` },
-  { name: "Partner", logo: `${WP}/2022/06/icon3-1024x512.png` },
-  { name: "Partner", logo: `${WP}/2022/06/12016577609758-1024x1024.png` },
+  { name: "Parryware", logo: `${WP}/2022/06/MAN2020122202-1024x452.png` },
+  { name: "Disney+ Hotstar", logo: `${WP}/2022/06/c6fFaJ2NrD7u2g8TP2u2iY-1024x576.jpg` },
+  { name: "Godrej", logo: `${WP}/2022/06/icon3-1024x512.png` },
+  { name: "Tata CLiQ Luxury", logo: `${WP}/2022/06/12016577609758-1024x1024.png` },
 ];
 
 export const vimeoThumb = (id: string) => `https://vumbnail.com/${id}.jpg`;
