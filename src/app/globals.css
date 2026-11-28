@@ -386,10 +386,6 @@ img {
   object-fit: cover;
   border: 0;
 }
-.av__poster {
-  /* Vimeo stills carry the same letterbox bars as the films — crop to match the playing video */
-  transform: scale(1.16);
-}
 .av__media {
   opacity: 0;
   transition: opacity 0.6s ease;
@@ -398,16 +394,12 @@ img {
 .av--ready .av__media {
   opacity: 1;
 }
-.av {
-  container-type: size;
-}
 .av__iframe {
-  /* size a 16:9 player to cover any tile shape; ~16% overscan crops letterbox bars baked into some films */
-  width: max(116cqw, 206.2cqh);
-  height: max(65.3cqw, 116cqh);
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  /* oversize to crop Vimeo's letterboxing */
+  width: 118%;
+  height: 118%;
+  left: -9%;
+  top: -9%;
 }
 .av__placeholder {
   display: grid;
@@ -587,19 +579,6 @@ img {
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(28px, 3vw, 48px) clamp(12px, 1.4vw, 22px);
   padding: 0 var(--pad);
-}
-/* desktop masonry */
-.masonry {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 26px);
-  padding: 0 var(--pad);
-  align-items: start;
-}
-.masonry__col {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(30px, 3vw, 48px);
 }
 .card {
   text-align: left;
