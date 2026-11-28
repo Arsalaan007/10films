@@ -386,6 +386,10 @@ img {
   object-fit: cover;
   border: 0;
 }
+.av__poster {
+  /* Vimeo stills carry the same letterbox bars as the films — crop to match the playing video */
+  transform: scale(1.16);
+}
 .av__media {
   opacity: 0;
   transition: opacity 0.6s ease;
