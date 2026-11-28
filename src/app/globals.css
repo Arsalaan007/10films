@@ -394,12 +394,16 @@ img {
 .av--ready .av__media {
   opacity: 1;
 }
+.av {
+  container-type: size;
+}
 .av__iframe {
-  /* oversize to crop Vimeo's letterboxing */
-  width: 118%;
-  height: 118%;
-  left: -9%;
-  top: -9%;
+  /* 16:9 player in a 16:9 tile: shown whole, nothing cropped */
+  width: max(100cqw, 177.78cqh);
+  height: max(56.25cqw, 100cqh);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 .av__placeholder {
   display: grid;
@@ -579,6 +583,86 @@ img {
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(28px, 3vw, 48px) clamp(12px, 1.4vw, 22px);
   padding: 0 var(--pad);
+}
+/* ---------- desktop bento (maasboel-style) ---------- */
+.bento {
+  --g: clamp(10px, 1.1vw, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+  padding: 0 var(--pad);
+}
+.bento__row {
+  display: grid;
+  gap: var(--g);
+}
+.bento__row--pair {
+  grid-template-columns: 1fr 1fr;
+}
+/* small column width chosen so the big tile at exactly 16:9 equals two small 16:9 tiles + the gap:
+   big = 2*small + 16g/9  →  small = (100% - g - 16g/9) / 3 */
+.bento__row--trioL {
+  --s: calc((100% - var(--g) - var(--g) * 16 / 9) / 3);
+  grid-template-columns: var(--s) 1fr;
+}
+.bento__row--trioR {
+  --s: calc((100% - var(--g) - var(--g) * 16 / 9) / 3);
+  grid-template-columns: 1fr var(--s);
+}
+.bento__row--trioL .card--big { grid-column: 2; grid-row: 1 / span 2; }
+.bento__row--trioL .card--small { grid-column: 1; }
+.bento__row--trioR .card--big { grid-column: 1; grid-row: 1 / span 2; }
+.bento__row--trioR .card--small { grid-column: 2; }
+.card--tile .card__media {
+  aspect-ratio: 16 / 9;
+}
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.card--tile:hover .card__overlay,
+.card--tile:focus-visible .card__overlay {
+  opacity: 1;
+}
+.card__overlayTitle {
+  font-size: clamp(18px, 1.9vw, 34px);
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.card--small .card__overlayTitle {
+  font-size: clamp(15px, 1.3vw, 22px);
+}
+.card__overlayCat {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.card--tile .card__play {
+  z-index: 2;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 .card {
   text-align: left;
