@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { categories, type Category, type Film } from "@/data/films";
 import { PREVIEW } from "@/data/site";
 import type { LocalMedia } from "@/lib/media";
@@ -13,56 +13,12 @@ export type FilmWithMedia = Film & { local: LocalMedia };
 const catLabel = (cs: Category[]) =>
   cs.map((c) => categories.find((x) => x.id === c)?.label ?? "").join(" / ");
 
-// Desktop "bento" rows, as on maasboel.com: every tile stays 16:9.
-//   pair  — two equal tiles
-//   trioL — two small tiles stacked on the left, one large on the right
-//   trioR — one large on the left, two small stacked on the right
-const PATTERN = ["pair", "trioL", "pair", "trioR"] as const;
-type RowKind = (typeof PATTERN)[number];
-const MQ = "(min-width: 1025px)";
-const subscribe = (cb: () => void) => {
-  const m = window.matchMedia(MQ);
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
-};
-const useDesktop = () =>
-  useSyncExternalStore(subscribe, () => window.matchMedia(MQ).matches, () => false);
-
-function toRows<T>(items: T[]) {
-  const rows: { kind: RowKind; cells: { item: T; index: number }[] }[] = [];
-  let i = 0;
-  let p = 0;
-  while (i < items.length) {
-    let kind: RowKind = PATTERN[p % PATTERN.length];
-    const need = kind === "pair" ? 2 : 3;
-    const left = items.length - i;
-    if (left < need) kind = "pair"; // 1–2 leftovers become a pair row
-    const take = Math.min(kind === "pair" ? 2 : 3, left);
-    rows.push({ kind, cells: items.slice(i, i + take).map((item, k) => ({ item, index: i + k })) });
-    i += take;
-    p++;
-  }
-  return rows;
-}
-
-function Card({
-  film,
-  index,
-  onOpen,
-  tile = false,
-  className = "",
-}: {
-  film: FilmWithMedia;
-  index: number;
-  onOpen: () => void;
-  tile?: boolean;
-  className?: string;
-}) {
+function Card({ film, index, onOpen }: { film: FilmWithMedia; index: number; onOpen: () => void }) {
   const playable = !!(film.vimeo || film.local.v480 || film.local.v720);
   return (
     <button
       type="button"
-      className={`card ${tile ? "card--tile" : ""} ${className} ${!playable ? "card--empty" : ""}`}
+      className={`card ${!playable ? "card--empty" : ""}`}
       onClick={onOpen}
       disabled={!playable}
       data-reveal
@@ -73,14 +29,8 @@ function Card({
         <span className="card__play" aria-hidden>
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
         </span>
-        {tile && (
-          <span className="card__overlay" aria-hidden>
-            <span className="card__overlayTitle">{film.title}</span>
-            <span className="card__overlayCat">{catLabel(film.categories)}</span>
-          </span>
-        )}
       </div>
-      <div className={tile ? "card__meta sr-only" : "card__meta"}>
+      <div className="card__meta">
         <span className="card__num">{String(index + 1).padStart(2, "0")}</span>
         <span className="card__title">{film.title}</span>
         <span className="card__cat">{catLabel(film.categories)}</span>
@@ -93,7 +43,6 @@ export default function Work({ films }: { films: FilmWithMedia[] }) {
   const { quality } = useQuality();
   const [filter, setFilter] = useState<Category | "all">("all");
   const [openIdx, setOpenIdx] = useState<number | null>(null);
-  const desktop = useDesktop();
 
   const list = useMemo(
     () => (filter === "all" ? films : films.filter((f) => f.categories.includes(filter))),
@@ -152,41 +101,16 @@ export default function Work({ films }: { films: FilmWithMedia[] }) {
         </div>
       </div>
 
-      {desktop ? (
-        <div className="bento" key={`b-${filter}`}>
-          {toRows(list).map((row, r) => (
-            <div className={`bento__row bento__row--${row.kind}`} key={r}>
-              {row.cells.map(({ item: f, index: i }, k) => (
-                <Card
-                  key={`${f.title}-${i}`}
-                  film={f}
-                  index={i}
-                  tile
-                  className={
-                    row.kind === "pair"
-                      ? ""
-                      : (row.kind === "trioL" ? k === 2 : k === 0)
-                        ? "card--big"
-                        : "card--small"
-                  }
-                  onOpen={() => setOpenIdx(playable.indexOf(f))}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="grid" key={filter}>
-          {list.map((f, i) => (
-            <Card
-              key={`${f.title}-${i}`}
-              film={f}
-              index={i}
-              onOpen={() => setOpenIdx(playable.indexOf(f))}
-            />
-          ))}
-        </div>
-      )}
+      <div className="grid" key={filter}>
+        {list.map((f, i) => (
+          <Card
+            key={`${f.title}-${i}`}
+            film={f}
+            index={i}
+            onOpen={() => setOpenIdx(playable.indexOf(f))}
+          />
+        ))}
+      </div>
 
       {current && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={current.title} onClick={close}>
