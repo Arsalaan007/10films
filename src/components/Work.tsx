@@ -26,9 +26,6 @@ function Card({ film, index, onOpen }: { film: FilmWithMedia; index: number; onO
     >
       <div className="card__media">
         <AutoVideo vimeo={film.vimeo} local={film.local} />
-        <span className="card__play" aria-hidden>
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-        </span>
       </div>
       <div className="card__meta">
         <span className="card__num">{String(index + 1).padStart(2, "0")}</span>
