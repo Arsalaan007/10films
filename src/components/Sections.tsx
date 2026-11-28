@@ -31,26 +31,41 @@ export function About() {
 }
 
 export function Awards() {
+  const total = awards.reduce((n, a) => n + a.entries.length, 0);
   return (
     <section id="awards" className="awards">
       <div className="sectionHead" data-reveal>
-        <h2 className="sectionHead__title">Awards</h2>
+        <h2 className="sectionHead__title">
+          Awards <sup>{String(total).padStart(2, "0")}</sup>
+        </h2>
+        <p className="sectionHead__note">Recognition for the work</p>
       </div>
-      <ul className="awards__list">
+      <ol className="awardRows">
         {awards.map((a) => (
-          <li key={a.name} className="award" data-reveal>
-            <div className="award__logo">
+          <li key={a.name} className="awardRow" data-reveal>
+            <div className="awardRow__logo">
               <LogoImg src={a.logo} name={a.name} />
             </div>
-            <h3 className="award__name">{a.name}</h3>
-            <ul className="award__entries">
-              {a.entries.map((e) => (
-                <li key={e}>{e}</li>
-              ))}
+            <div className="awardRow__head">
+              <h3 className="awardRow__name">{a.name}</h3>
+              <span className="awardRow__count">
+                {a.entries.length} {a.entries.length === 1 ? "honour" : "honours"}
+              </span>
+            </div>
+            <ul className="awardRow__entries">
+              {a.entries.map((e) => {
+                const [brand, ...rest] = e.split(" — ");
+                return (
+                  <li key={e}>
+                    <span className="awardRow__brand">{brand}</span>
+                    {rest.length > 0 && <span className="awardRow__work">{rest.join(" — ")}</span>}
+                  </li>
+                );
+              })}
             </ul>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }
