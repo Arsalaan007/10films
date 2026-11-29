@@ -3,15 +3,29 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import RevealObserver from "@/components/RevealObserver";
 
+// Where the site is live, so shared links get the right preview image.
+// The GitHub Pages workflow sets this; it falls back to the 10films.tv domain.
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.10films.tv").replace(/\/$/, "");
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.10films.tv"),
+  metadataBase: new URL(new URL(SITE).origin),
+  // .ico fallback for browsers that skip SVG favicons (linked explicitly so it works under /10films too)
+  icons: {
+    icon: [
+      { url: `${BASE}/favicon.ico`, sizes: "48x48" },
+      { url: `${BASE}/icon.svg`, type: "image/svg+xml" },
+    ],
+    apple: `${BASE}/apple-icon.png`,
+  },
   title: "Ten Films — Film Production House, Mumbai",
   description:
     "Ten Films is a Mumbai production house making commercials for Samsung, Netflix, Hero, Vivo, MG, G-Shock and more. Cannes Lions and Kyoorius awarded.",
   openGraph: {
     title: "Ten Films",
     description: "Film production house, Mumbai.",
-    url: "https://www.10films.tv",
+    url: `${SITE}/`,
     siteName: "Ten Films",
     type: "website",
   },
