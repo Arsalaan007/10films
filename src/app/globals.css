@@ -307,14 +307,17 @@ img {
   display: grid;
   gap: 8px;
 }
+/* the credit always sits on one line; it scales down on narrow phones instead of wrapping */
+.menu__credit {
+  white-space: nowrap;
+}
 .menu__credit span {
   color: rgba(255, 255, 255, 0.85);
-  white-space: nowrap;
 }
 @media (max-width: 480px) {
   .menu__credit {
-    font-size: 10px;
-    letter-spacing: 0.08em;
+    font-size: min(10px, 2.55vw);
+    letter-spacing: 0.06em;
   }
 }
 .hdr--open,
