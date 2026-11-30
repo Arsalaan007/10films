@@ -21,8 +21,6 @@ function Card({ film, index, onOpen }: { film: FilmWithMedia; index: number; onO
       className={`card ${!playable ? "card--empty" : ""}`}
       onClick={onOpen}
       disabled={!playable}
-      data-reveal
-      style={{ transitionDelay: `${(index % 3) * 70}ms` }}
     >
       <div className="card__media">
         <AutoVideo vimeo={film.vimeo} local={film.local} />
