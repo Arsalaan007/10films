@@ -95,7 +95,12 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <p className="menu__foot">Film Production House — Mumbai</p>
+        <div className="menu__foot">
+          <p>Film Production House — Mumbai</p>
+          <p className="menu__credit">
+            Creative Executive Producer — <span>Shouvik Basu</span>
+          </p>
+        </div>
       </div>
     </>
   );
