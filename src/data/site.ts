@@ -8,8 +8,8 @@ export const site = {
   tagline: "A Mumbai film production house making advertising that moves.",
   // Background behind the glass menu. Swap for a real Ten Films behind-the-scenes still (same filename).
   menuImage: `${BASE}/menu-bg.jpg`,
-  // Showreel for the hero — currently the latest film on 10films.tv.
-  heroVimeo: "1210167021",
+  // Hero film: SBI (fills the frame, no letterbox bars). Gallery order is separate and unchanged.
+  heroVimeo: "1210178383",
   address: [
     "1102, Ratnagar, 4 Bungalow Signal",
     "JP Road, Above Art Station",
