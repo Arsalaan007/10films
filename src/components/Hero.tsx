@@ -8,7 +8,17 @@ export default function Hero({ local }: { local?: LocalMedia }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setReady(true), 60);
+    // If the preloader is playing, reveal the hero as it lifts; otherwise straight away.
+    const start = () => setReady(true);
+    if (document.documentElement.dataset.pl === "run") {
+      window.addEventListener("tf:reveal", start, { once: true });
+      window.addEventListener("tf:preloaded", start, { once: true });
+      return () => {
+        window.removeEventListener("tf:reveal", start);
+        window.removeEventListener("tf:preloaded", start);
+      };
+    }
+    const t = setTimeout(start, 60);
     return () => clearTimeout(t);
   }, []);
 

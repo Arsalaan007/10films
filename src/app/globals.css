@@ -66,6 +66,67 @@ img {
   transform: none;
 }
 
+/* ---------- preloader (shown only when <html data-pl="run">, set before first paint) ---------- */
+.pl {
+  display: none;
+}
+[data-pl="run"] .pl {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  overflow: hidden;
+}
+.pl__logo {
+  width: clamp(150px, 22vw, 260px);
+  color: var(--orange);
+  opacity: 0;
+}
+.pl__logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pl__count {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  font-size: clamp(56px, 12vw, 168px);
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.045em;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+.pl__count small {
+  font-size: 0.32em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--orange);
+  vertical-align: top;
+  margin-left: 0.08em;
+}
+.pl__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #f0eeea;
+}
+.pl__bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
 /* ---------- header ---------- */
 .hdr {
   position: fixed;

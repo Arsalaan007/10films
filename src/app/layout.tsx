@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import RevealObserver from "@/components/RevealObserver";
+import Preloader from "@/components/Preloader";
 
 // Where the site is live, so shared links get the right preview image.
 // The GitHub Pages workflow sets this; it falls back to the 10films.tv domain.
@@ -35,8 +36,15 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Decide before first paint whether the preloader plays (first view of the session, motion allowed). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;try{d.dataset.pl=(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('tf-pl'))?'skip':'run'}catch(e){d.dataset.pl='skip'}})();",
+          }}
+        />
         {/* warm up connections so videos start sooner */}
         <link rel="preconnect" href="https://player.vimeo.com" />
         <link rel="preconnect" href="https://i.vimeocdn.com" />
@@ -45,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://vumbnail.com" />
       </head>
       <body>
+        <Preloader />
         {children}
         <RevealObserver />
       </body>
